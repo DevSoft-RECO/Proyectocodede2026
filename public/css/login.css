@@ -1,0 +1,34 @@
+/* Estilos para los logos en forma de triángulo invertido */
+.logo-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.logo-top-left, .logo-top-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-top-left {
+    left: 0;
+}
+
+.logo-top-right {
+    right: 0;
+}
+
+.logo-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}

@@ -1,0 +1,187 @@
+:root {
+    --primary-corp: #1e3a8a; /* Azul corporativo oscuro */
+    --primary-light: #3b82f6; /* Azul brillante para acentos */
+    --success-soft: #d1fae5;
+    --success-text: #065f46;
+    --warning-soft: #fef3c7;
+    --warning-text: #92400e;
+    --gray-bg: #f3f4f6;
+    --card-border-radius: 12px;
+}
+
+body {
+    background-color: var(--gray-bg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Componentes Generales --- */
+.text-xs { font-size: 0.75rem; }
+.tracking-wide { letter-spacing: 0.05em; }
+.bg-soft-primary { background-color: #eff6ff; color: var(--primary-corp); }
+.bg-soft-info { background-color: #e0f2fe; color: #0284c7; }
+.bg-soft-secondary { background-color: #f1f5f9; }
+
+/* Botones Corporativos */
+.btn-corporate-primary {
+    background-color: var(--primary-corp);
+    color: white;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-corporate-primary:hover {
+    background-color: #172554;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+}
+
+.btn-corporate-light {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    border-radius: 6px;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+}
+.btn-corporate-light:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* Header Flotante */
+.card-header-custom {
+    background: white;
+    border-radius: var(--card-border-radius);
+    padding: 10px;
+}
+
+/* --- TABS Estilizados (Estilo Píldora Moderna) --- */
+.custom-pills .nav-link {
+    color: #64748b;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 30px;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.custom-pills .nav-link.active {
+    background-color: var(--primary-corp);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.2);
+}
+
+.custom-pills .nav-link:hover:not(.active) {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* --- LINEA DE TIEMPO (Timeline) --- */
+.timeline-wrapper {
+    position: relative;
+    padding-left: 2rem;
+    padding-top: 1rem;
+}
+
+/* La línea vertical */
+.timeline-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px; /* Alineación con el icono */
+    width: 2px;
+    background: #e2e8f0;
+    z-index: 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+/* Marcador (Círculo con icono) */
+.timeline-marker {
+    position: absolute;
+    left: -12px; /* Ajuste fino para centrar en la línea */
+    top: 24px;   /* Alineación vertical con el header de la tarjeta */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 2;
+    box-shadow: 0 0 0 4px white; /* Borde blanco para separarlo de la línea */
+}
+
+.timeline-marker.success { background-color: #10b981; }
+.timeline-marker.warning { background-color: #f59e0b; }
+.timeline-marker.secondary { background-color: #cbd5e1; color: #64748b; }
+
+.timeline-marker i { font-size: 0.8rem; }
+
+/* Tarjeta del Timeline */
+.timeline-content {
+    margin-left: 40px;
+}
+
+.timeline-card {
+    border-radius: var(--card-border-radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: white;
+    overflow: hidden;
+}
+
+.timeline-card.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025) !important;
+}
+
+.step-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* Badges de Estado */
+.badge-status-success { background-color: var(--success-soft); color: var(--success-text); }
+.badge-status-warning { background-color: var(--warning-soft); color: var(--warning-text); }
+.badge-status-secondary { background-color: #f1f5f9; color: #64748b; }
+
+/* Lista Meta (Usuario, Rol, Fecha) */
+.meta-list li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Historial Interno --- */
+.history-log {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+/* --- Avales Card --- */
+.aval-card {
+    border-radius: var(--card-border-radius);
+    border: 1px solid #f1f5f9 !important;
+}
+.aval-card:hover {
+    border-color: #bfdbfe !important;
+}
+.clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

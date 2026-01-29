@@ -1,0 +1,156 @@
+/*----------------------
+1. Preloader-CSS (Tu configuración original restaurada) ya no se usa porque login ahora usa tailwind css
+---------------------*/
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #142858; /* Tu color de fondo original */
+    background-size: cover;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Permite clicks "a través" si se queda pegado (seguridad) */
+}
+
+.preloader img {
+    width: 40%; /* Tu tamaño original */
+    max-width: 300px; /* Agregué esto para que no se vea gigante en pantallas muy grandes */
+    animation: pulse 2s infinite; /* Mantuve la animación suave que te gustó */
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/*----------------------
+2. Login Corporativo - Estilos Generales
+---------------------*/
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f7fa;
+}
+
+.auth-card {
+    background: transparent; /* Transparente para respetar tu borde personalizado */
+    padding: 0;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08); 
+    width: 100%;
+}
+
+/*----------------------
+3. Tu estilo de Borde y Tarjeta
+---------------------*/
+.card-body-login {
+    background: white;
+    padding: 2.5rem; /* Aumenté un poco el padding para que respire mejor */
+    position: relative;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* Tu efecto de borde gradiente */
+.card-body-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    padding: 2px; 
+    background: linear-gradient(45deg, #00ffff, #0080ff);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/*----------------------
+4. Inputs y Botones (Mejoras Corporativas)
+---------------------*/
+.form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    height: 50px;
+    padding-left: 20px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    background-color: #fff;
+    border-color: #0080ff; /* Coincide con tu borde */
+    box-shadow: 0 0 0 4px rgba(0, 128, 255, 0.1);
+}
+
+.btn-primary {
+    height: 50px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 128, 255, 0.3);
+    border-radius: 6px;
+    background-color: #0080ff;
+    border-color: #0080ff;
+}
+
+.btn-primary:hover {
+    background-color: #0066cc;
+}
+
+/*----------------------
+5. Video y Layout Derecho
+---------------------*/
+.video-column {
+    background-color: #142858; /* Mismo azul que tu loader */
+    position: relative;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente azul corporativo semi-transparente */
+    background: linear-gradient(135deg, rgba(20, 40, 88, 0.7) 0%, rgba(0, 128, 255, 0.4) 100%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+}
+
+/*----------------------
+6. Tipografía y Logos
+---------------------*/
+.logo-gob { 
+    width: 100%; 
+    max-width: 220px; 
+    height: auto; 
+}
+
+h4, h3.welcome-title {
+    font-family: 'Georgia', serif;
+    color: #142858;
+    font-weight: 400;
+    /* font-style: italic;  <- Lo quité para que sea más legible en login, puedes descomentarlo */ 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.copyright-text {
+    font-size: 0.75rem;
+    color: #adb5bd;
+    margin-top: 2rem;
+}
